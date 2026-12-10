@@ -30,10 +30,10 @@ const Navbar = () => {
             <img
               src={santsamaj}
               alt="श्री साधु संत समाज कल्याण न्यास का लोगो"
-              className="h-12 w-12 shrink-0 object-contain md:h-14 md:w-14"
+              className="h-14 w-14 shrink-0 rounded-full object-contain border-2 border-amber-400 md:h-16 md:w-16"
             />
             <span className="leading-tight">
-              <span className="block text-xs text-amber-100/80">॥ श्री श्री 1008 ॥</span>
+              {/* <span className="block text-xs text-amber-100/80">॥ श्री श्री 1008 ॥</span> */}
               <span className="block font-display text-lg font-bold md:text-xl">श्री साधु संत समाज कल्याण न्यास</span>
             </span>
           </Link>

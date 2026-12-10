@@ -46,7 +46,7 @@ const Home = () => (
 
       <div className="relative mx-auto max-w-4xl px-4 pb-44 pt-16 md:pt-24">
         <p className="font-display text-xl text-amber-300">॥ जय श्री राम ॥</p>
-        <p className="mt-1 text-sm text-amber-100/80">॥ श्री श्री 1008 ॥</p>
+        {/* <p className="mt-1 text-sm text-amber-100/80">॥ श्री श्री 1008 ॥</p> */}
 
         <h1 className="mt-4 bg-gradient-to-b from-yellow-100 via-amber-300 to-orange-400 bg-clip-text font-display text-5xl font-bold leading-[1.15] text-transparent drop-shadow-[0_4px_10px_rgba(0,0,0,.45)] md:text-7xl">
           श्री साधु संत समाज
