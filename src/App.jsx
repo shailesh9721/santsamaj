@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import Register from './pages/Register';
+import Gallery from './pages/Gallery';
 import MemberList from './pages/MemberList';
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/register" element={<Register />} />
             <Route path="/members" element={<MemberList />} />
+            <Route path="/gallery" element={<Gallery />} />
           </Routes>
         </main>
       </div>

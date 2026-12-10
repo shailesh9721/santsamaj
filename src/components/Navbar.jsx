@@ -6,6 +6,7 @@ const navLinks = [
   { name: "मुख्य पृष्ठ", path: "/", icon: "🏛️" },
   { name: "सदस्य पंजीकरण", path: "/register", icon: "📝" },
   { name: "सदस्य सूची", path: "/members", icon: "👥" },
+  { name: "गैलरी", path: "/gallery", icon: "🖼️" }
 ];
 
 const garland = {
