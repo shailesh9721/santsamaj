@@ -5,6 +5,7 @@ import Home from './pages/Home';
 import Register from './pages/Register';
 import Gallery from './pages/Gallery';
 import MemberList from './pages/MemberList';
+import UpdateMember from './pages/UpdateMember';
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
             <Route path="/register" element={<Register />} />
             <Route path="/members" element={<MemberList />} />
             <Route path="/gallery" element={<Gallery />} />
+            <Route path="/update" element={<UpdateMember />} />
           </Routes>
         </main>
       </div>
