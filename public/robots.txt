@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /update
+Disallow: /admin
+
+Sitemap: https://santsamaj.in/sitemap.xml
