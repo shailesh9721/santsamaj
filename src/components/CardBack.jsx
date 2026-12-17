@@ -10,7 +10,7 @@ const CardBack = ({ data }) => {
           <img
             src={data.photo}
             alt={data.name ? `${data.name} की फोटो` : "सदस्य की फोटो"}
-            className="h-full w-full object-contain"
+            className="h-full w-full object-cover"
           />
         ) : (
           <span>पासपोर्ट साइज फोटो यहाँ लगाएँ</span>
