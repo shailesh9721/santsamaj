@@ -1,28 +1,44 @@
-import React from 'react';
-import { User, Home, Phone, Flag, Shield } from 'lucide-react'; // Icons
+import React from "react";
+import { User, Home, Phone, Flag, Shield } from "lucide-react"; // Icons
 
 const CardBack = ({ data }) => {
   return (
     <div className="w-[600px] h-[400px] bg-cream relative border-4 border-maroon rounded-lg overflow-hidden shadow-2xl p-6 font-hindi flex gap-6">
-      
       {/* Photo Section */}
-      <div className="w-1/3 flex flex-col items-center justify-start mt-12">
-        <div className="w-32 h-40 bg-gray-200 border-2 border-gold rounded-md flex items-center justify-center text-center p-2 text-xs text-gray-500 shadow-inner">
-          पासपोर्ट साइज़<br/>फोटो यहाँ लगाएँ
-        </div>
+      <div className="flex h-40 w-32 items-center justify-center overflow-hidden rounded border-2 border-[#b8860b] bg-[#fffaf0] text-center text-xs">
+        {data.photo ? (
+          <img
+            src={data.photo}
+            alt={data.name ? `${data.name} की फोटो` : "सदस्य की फोटो"}
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          <span>पासपोर्ट साइज फोटो यहाँ लगाएँ</span>
+        )}
       </div>
 
       {/* Details Section */}
       <div className="w-2/3 mt-8 flex flex-col gap-3">
-        
         {/* Detail Row Component */}
         {[
-          { icon: <User size={18} />, label: 'नाम', value: data.name },
-          { icon: <Shield size={18} />, label: 'गुरु का नाम', value: data.guruName },
-          { icon: <Home size={18} />, label: 'पता', value: data.address },
-          { icon: <Phone size={18} />, label: 'मोबाइल नम्बर', value: data.mobile },
-          { icon: <Shield size={18} />, label: 'सम्प्रदाय', value: data.sampraday },
-          { icon: <Flag size={18} />, label: 'अखाड़ा', value: data.akhada },
+          { icon: <User size={18} />, label: "नाम", value: data.name },
+          {
+            icon: <Shield size={18} />,
+            label: "गुरु का नाम",
+            value: data.guruName,
+          },
+          { icon: <Home size={18} />, label: "पता", value: data.address },
+          {
+            icon: <Phone size={18} />,
+            label: "मोबाइल नम्बर",
+            value: data.mobile,
+          },
+          {
+            icon: <Shield size={18} />,
+            label: "सम्प्रदाय",
+            value: data.sampraday,
+          },
+          { icon: <Flag size={18} />, label: "अखाड़ा", value: data.akhada },
         ].map((item, index) => (
           <div key={index} className="flex items-center gap-2">
             <div className="bg-maroon text-gold p-1.5 rounded-full">
