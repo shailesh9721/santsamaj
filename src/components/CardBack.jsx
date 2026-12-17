@@ -5,7 +5,7 @@ const CardBack = ({ data }) => {
   return (
     <div className="w-[600px] h-[400px] bg-cream relative border-4 border-maroon rounded-lg overflow-hidden shadow-2xl p-6 font-hindi flex gap-6">
       {/* Photo Section */}
-      <div className="flex h-80 w-32 items-center justify-center overflow-hidden rounded border-2 border-[#b8860b] bg-[#fffaf0] text-center text-xs">
+      <div className="flex h-40 w-32 items-center justify-center overflow-hidden rounded border-2 border-[#b8860b] bg-[#fffaf0] text-center text-xs">
         {data.photo ? (
           <img
             src={data.photo}
