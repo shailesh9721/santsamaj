@@ -1,11 +1,12 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const BRAND = "bg-gradient-to-r from-[#2a050b] via-[#6b0f1a] to-[#2a050b] text-amber-300";
 const tabs = [["pending", "लंबित"], ["approved", "स्वीकृत"], ["rejected", "अस्वीकृत"]];
 const inputCls = "w-full rounded-md border border-stone-300 px-3 py-2.5 focus:border-[#6b0f1a] focus:outline-none focus:ring-2 focus:ring-[#6b0f1a]/30";
 
 const Admin = () => {
+  const navigate = useNavigate();
   const [token, setToken] = useState(sessionStorage.getItem("t"));
   const [pw, setPw] = useState("");
   const [loginErr, setLoginErr] = useState("");
@@ -80,6 +81,7 @@ const Admin = () => {
             </button>
           ))}
         </div>
+        <p className="px-4 pt-3 text-sm text-stone-500">किसी भी सदस्य की पंक्ति पर क्लिक करें, उसका कार्ड और पूरी जानकारी खुल जाएगी।</p>
 
         {loading ? <p role="status" className="py-14 text-center text-[#6b0f1a]">लोड हो रहा है…</p>
         : error ? <p role="alert" className="py-14 text-center font-bold text-red-700">{error}</p>
@@ -90,15 +92,14 @@ const Admin = () => {
               <thead><tr className={BRAND}>{["फोटो", "नाम", "गुरु", "मोबाइल", "पता", "कार्ड नं.", "कार्रवाई"].map((c) => <th key={c} scope="col" className="px-4 py-3 font-bold">{c}</th>)}</tr></thead>
               <tbody className="divide-y divide-stone-200">
                 {list.map((m) => (
-                  <tr key={m._id} className="odd:bg-white even:bg-amber-50/60">
+                  <tr key={m._id} onClick={() => navigate(`/members/${m._id}`)} className="cursor-pointer odd:bg-white even:bg-amber-50/60 hover:bg-amber-100/70">
                     <td className="px-4 py-3">{m.photo ? <img src={m.photo} alt={m.name} className="h-16 w-12 rounded object-cover" /> : "—"}</td>
-                    <td className="px-4 py-3 font-bold text-[#6b0f1a]">{m.name}</td>
+                    <td className="px-4 py-3 font-bold"><Link to={`/members/${m._id}`} className="text-[#6b0f1a] underline">{m.name}</Link></td>
                     <td className="px-4 py-3">{m.guruName}</td>
                     <td className="px-4 py-3">{m.mobile}</td>
                     <td className="px-4 py-3 text-sm">{m.address}</td>
                     <td className="px-4 py-3 text-sm">{m.cardNo}</td>
-                    <td className="space-x-3 px-4 py-3 text-sm font-bold">
-                      <Link to={`/members/${m._id}`} className="text-[#6b0f1a] underline">विवरण</Link>
+                    <td className="space-x-3 px-4 py-3 text-sm font-bold" onClick={(e) => e.stopPropagation()}>
                       {tab !== "approved" && <button type="button" onClick={() => setStatus(m._id, "approved")} className="text-green-800 hover:underline">स्वीकृत करें</button>}
                       {tab !== "rejected" && <button type="button" onClick={() => setStatus(m._id, "rejected")} className="text-amber-800 hover:underline">अस्वीकृत</button>}
                       <button type="button" onClick={() => remove(m)} className="text-red-700 hover:underline">हटाएँ</button>

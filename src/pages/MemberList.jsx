@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const BRAND = "bg-gradient-to-r from-[#2a050b] via-[#6b0f1a] to-[#2a050b] text-amber-300";
 const baseCols = ["क्र.सं.", "नाम", "गुरु का नाम", "मोबाइल नम्बर", "सम्प्रदाय", "अखाड़ा", "जारी तिथि"];
 
 const MemberList = () => {
+  const navigate = useNavigate();
   const [members, setMembers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -18,7 +19,6 @@ const MemberList = () => {
   const load = useCallback(async () => {
     setLoading(true); setError("");
     try {
-      // एडमिन टोकन हो तो भी सूची में सिर्फ स्वीकृत सदस्य दिखें (लंबित सदस्य एडमिन पैनल में हैं)
       const res = await fetch(`/api/members${token ? "?status=approved" : ""}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
       if (res.status === 401) { sessionStorage.removeItem("t"); setToken(null); return; }
       if (!res.ok) throw new Error(`सर्वर ने ${res.status} त्रुटि दी`);
@@ -65,8 +65,12 @@ const MemberList = () => {
             <input id="search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="नाम, गुरु, मोबाइल, सम्प्रदाय या अखाड़े से खोजें"
               className="w-full rounded-md border border-stone-300 px-4 py-2.5 focus:border-[#6b0f1a] focus:outline-none focus:ring-2 focus:ring-[#6b0f1a]/30" />
           </div>
-          <Link to="/update" className="rounded-md border border-[#6b0f1a] px-4 py-2 text-sm font-bold text-[#6b0f1a] hover:bg-amber-50">अपनी जानकारी बदलें</Link>
+          <div className="flex flex-wrap gap-2">
+            <Link to="/update?forgot=1" className="rounded-md bg-[#6b0f1a] px-4 py-2 text-sm font-bold text-amber-300 hover:bg-[#2a050b]">कार्ड नंबर पता करें</Link>
+            <Link to="/update" className="rounded-md border border-[#6b0f1a] px-4 py-2 text-sm font-bold text-[#6b0f1a] hover:bg-amber-50">अपनी जानकारी बदलें</Link>
+          </div>
         </div>
+        <p className="px-4 pt-3 text-sm text-stone-500">किसी भी सदस्य की पंक्ति पर क्लिक करके उसका कार्ड देखें।</p>
 
         {loading ? (
           <p role="status" className="py-14 text-center text-lg text-[#6b0f1a]">डेटा लोड हो रहा है…</p>
@@ -81,7 +85,7 @@ const MemberList = () => {
               <thead><tr className={BRAND}>{cols.map((c) => <th key={c} scope="col" className="px-4 py-3 font-bold">{c}</th>)}</tr></thead>
               <tbody className="divide-y divide-stone-200">
                 {shown.map((m, i) => (
-                  <tr key={m._id} className="odd:bg-white even:bg-amber-50/60 hover:bg-amber-100/60">
+                  <tr key={m._id} onClick={() => navigate(`/members/${m._id}`)} className="cursor-pointer odd:bg-white even:bg-amber-50/60 hover:bg-amber-100/70">
                     <td className="px-4 py-3 font-semibold">{i + 1}</td>
                     <td className="px-4 py-3 font-bold">
                       <Link to={`/members/${m._id}`} className="text-[#6b0f1a] underline hover:text-[#2a050b]">{m.name}</Link>
@@ -91,7 +95,7 @@ const MemberList = () => {
                     <td className="px-4 py-3">{m.sampraday}</td>
                     <td className="px-4 py-3">{m.akhada}</td>
                     <td className="px-4 py-3">{fmt(m.issueDate)}</td>
-                    {token && <td className="px-4 py-3"><button type="button" onClick={() => remove(m)} className="font-bold text-red-700 hover:underline">हटाएँ</button></td>}
+                    {token && <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}><button type="button" onClick={() => remove(m)} className="font-bold text-red-700 hover:underline">हटाएँ</button></td>}
                   </tr>
                 ))}
               </tbody>

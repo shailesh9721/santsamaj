@@ -17,7 +17,7 @@ const UpdateMember = () => {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState(null);
   // कार्ड नंबर भूल गए
-  const [forgot, setForgot] = useState(false);
+  const [forgot, setForgot] = useState(new URLSearchParams(window.location.search).get("forgot") === "1");
   const [fg, setFg] = useState({ mobile: "", name: "" });
 
   const post = (url, body) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -89,7 +89,7 @@ const UpdateMember = () => {
             </form>
 
             <button type="button" onClick={() => { setForgot(!forgot); setMsg(null); }} aria-expanded={forgot}
-              className="mt-4 text-sm font-bold text-[#6b0f1a] underline">कार्ड नंबर भूल गए?</button>
+              className="mt-4 w-full rounded-md border-2 border-[#6b0f1a] py-2.5 font-bold text-[#6b0f1a] hover:bg-amber-50">कार्ड नंबर भूल गए? यहाँ पता करें</button>
 
             {forgot && (
               <form onSubmit={findCard} className="mt-3 space-y-3 rounded-lg border border-[#b8860b]/50 bg-[#fffaf0] p-4">
