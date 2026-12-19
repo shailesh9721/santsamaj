@@ -18,7 +18,9 @@ const MemberList = () => {
   const load = useCallback(async () => {
     setLoading(true); setError("");
     try {
-      const res = await fetch("/api/members", { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+      // एडमिन टोकन हो तो भी सूची में सिर्फ स्वीकृत सदस्य दिखें (लंबित सदस्य एडमिन पैनल में हैं)
+      const res = await fetch(`/api/members${token ? "?status=approved" : ""}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+      if (res.status === 401) { sessionStorage.removeItem("t"); setToken(null); return; }
       if (!res.ok) throw new Error(`सर्वर ने ${res.status} त्रुटि दी`);
       const data = await res.json();
       if (!Array.isArray(data)) throw new Error("सर्वर से गलत डेटा मिला");
@@ -81,7 +83,9 @@ const MemberList = () => {
                 {shown.map((m, i) => (
                   <tr key={m._id} className="odd:bg-white even:bg-amber-50/60 hover:bg-amber-100/60">
                     <td className="px-4 py-3 font-semibold">{i + 1}</td>
-                    <td className="px-4 py-3 font-bold text-[#6b0f1a]">{m.name}</td>
+                    <td className="px-4 py-3 font-bold">
+                      <Link to={`/members/${m._id}`} className="text-[#6b0f1a] underline hover:text-[#2a050b]">{m.name}</Link>
+                    </td>
                     <td className="px-4 py-3">{m.guruName}</td>
                     <td className="px-4 py-3">{m.mobile}</td>
                     <td className="px-4 py-3">{m.sampraday}</td>

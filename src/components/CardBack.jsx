@@ -6,16 +6,16 @@ const CardBack = ({ data }) => {
     <div className="w-[600px] h-[400px] bg-cream relative border-4 border-maroon rounded-lg overflow-hidden shadow-2xl p-6 font-hindi flex gap-6">
       {/* Photo Section */}
       <div className="flex h-40 w-32 items-center justify-center overflow-hidden rounded border-2 border-[#b8860b] bg-[#fffaf0] text-center text-xs">
-        {data.photo ? (
-          <img
-            src={data.photo}
-            alt={data.name ? `${data.name} की फोटो` : "सदस्य की फोटो"}
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          <span>पासपोर्ट साइज फोटो यहाँ लगाएँ</span>
-        )}
-      </div>
+  {data.photo ? (
+    <img
+      src={data.photo}
+      alt={data.name ? `${data.name} की फोटो` : "सदस्य की फोटो"}
+      className="h-full w-full object-cover"
+    />
+  ) : (
+    <span>पासपोर्ट साइज फोटो यहाँ लगाएँ</span>
+  )}
+</div>
 
       {/* Details Section */}
       <div className="w-2/3 mt-8 flex flex-col gap-3">

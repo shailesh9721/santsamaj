@@ -1,11 +1,13 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Navbar from './components/Navbar';
-import Home from './pages/Home';
-import Register from './pages/Register';
-import Gallery from './pages/Gallery';
-import MemberList from './pages/MemberList';
-import UpdateMember from './pages/UpdateMember';
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Home from "./pages/Home";
+import Register from "./pages/Register";
+import Gallery from "./pages/Gallery";
+import MemberList from "./pages/MemberList";
+import UpdateMember from "./pages/UpdateMember";
+import Admin from "./pages/Admin";
+import MemberDetail from "./pages/MemberDetail";
 
 function App() {
   return (
@@ -19,6 +21,8 @@ function App() {
             <Route path="/members" element={<MemberList />} />
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/update" element={<UpdateMember />} />
+            <Route path="/admin" element={<Admin />} />
+            <Route path="/members/:id" element={<MemberDetail />} />
           </Routes>
         </main>
       </div>
