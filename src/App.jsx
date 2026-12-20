@@ -8,6 +8,7 @@ import MemberList from "./pages/MemberList";
 import UpdateMember from "./pages/UpdateMember";
 import Admin from "./pages/Admin";
 import MemberDetail from "./pages/MemberDetail";
+import MyCard from "./pages/MyCard";
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
             <Route path="/update" element={<UpdateMember />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="/members/:id" element={<MemberDetail />} />
+            <Route path="/my-card" element={<MyCard />} />
           </Routes>
         </main>
       </div>

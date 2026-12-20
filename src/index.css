@@ -1,1 +1,21 @@
 @import "tailwindcss";
+/* ===== इसे src/index.css की सबसे नीचे जोड़ें ===== */
+
+/* स्क्रीन पर प्रिंट वाला हिस्सा छिपा रहता है */
+#print-root { display: none; }
+
+@media print {
+  @page { size: A4; margin: 10mm; }
+
+  /* पूरी वेबसाइट छिपाओ, सिर्फ कार्ड दिखाओ */
+  #root { display: none !important; }
+  #print-root { display: block !important; }
+
+  body { background: #fff !important; }
+
+  /* रंग और ग्रेडिएंट प्रिंट में भी आएँ */
+  #print-root, #print-root * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
