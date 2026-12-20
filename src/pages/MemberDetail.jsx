@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { Link, useParams } from "react-router-dom";
 import { PrintButton } from "../components/PrintableCards";
+import OwnerPrint from "../components/OwnerPrint";
 
 const BRAND = "bg-gradient-to-r from-[#2a050b] via-[#6b0f1a] to-[#2a050b] text-amber-300";
 const inputCls = "w-full rounded-md border border-stone-300 px-3 py-2.5 focus:border-[#6b0f1a] focus:outline-none focus:ring-2 focus:ring-[#6b0f1a]/30";
@@ -175,6 +176,7 @@ const MemberDetail = () => {
                 <p className={`${BRAND} py-1.5 text-center font-display`}>॥ जय श्री राम ॥</p>
               </article>
             </div>
+             {!admin && <OwnerPrint cardNo={m.cardNo} />}
           </>
         )}
       </div>
