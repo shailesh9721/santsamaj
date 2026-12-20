@@ -102,6 +102,7 @@ const Admin = () => {
                     <td className="space-x-3 px-4 py-3 text-sm font-bold" onClick={(e) => e.stopPropagation()}>
                       {tab !== "approved" && <button type="button" onClick={() => setStatus(m._id, "approved")} className="text-green-800 hover:underline">स्वीकृत करें</button>}
                       {tab !== "rejected" && <button type="button" onClick={() => setStatus(m._id, "rejected")} className="text-amber-800 hover:underline">अस्वीकृत</button>}
+                      <Link to={`/members/${m._id}?edit=1`} className="text-[#6b0f1a] hover:underline">संपादित करें</Link>
                       <button type="button" onClick={() => remove(m)} className="text-red-700 hover:underline">हटाएँ</button>
                     </td>
                   </tr>
