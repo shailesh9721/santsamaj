@@ -9,6 +9,19 @@ const statusInfo = {
   rejected: ["आपका आवेदन स्वीकृत नहीं हुआ। कृपया न्यास से संपर्क करें।", "bg-red-50 text-red-700"],
 };
 
+// ध्यान दें: Field और Msg कंपोनेंट के बाहर बनाए गए हैं।
+// अंदर बनाने पर हर अक्षर दबाने पर वे नए सिरे से बनते हैं और कर्सर हट जाता है।
+const Field = ({ htmlFor, label, ...p }) => (
+  <div>
+    <label htmlFor={htmlFor} className="mb-1 block text-sm font-bold text-[#6b0f1a]">{label}</label>
+    <input id={htmlFor} className={inputCls} {...p} />
+  </div>
+);
+
+const Msg = ({ msg }) => msg && (
+  <p role="status" className={`mt-4 rounded-md px-3 py-2 text-sm font-bold ${msg.ok ? "bg-green-50 text-green-800" : "bg-red-50 text-red-700"}`}>{msg.ok || msg.err}</p>
+);
+
 const UpdateMember = () => {
   const [step, setStep] = useState(1);
   const [id, setId] = useState({ cardNo: "", mobile: "" });
@@ -64,16 +77,6 @@ const UpdateMember = () => {
     finally { setBusy(false); }
   };
 
-  const Msg = () => msg && (
-    <p role="status" className={`mt-4 rounded-md px-3 py-2 text-sm font-bold ${msg.ok ? "bg-green-50 text-green-800" : "bg-red-50 text-red-700"}`}>{msg.ok || msg.err}</p>
-  );
-  const Field = ({ htmlFor, label, ...p }) => (
-    <div>
-      <label htmlFor={htmlFor} className="mb-1 block text-sm font-bold text-[#6b0f1a]">{label}</label>
-      <input id={htmlFor} className={inputCls} {...p} />
-    </div>
-  );
-
   return (
     <div className="min-h-screen bg-[#fffaf0] px-4 py-8">
       <div className="mx-auto max-w-lg overflow-hidden rounded-xl border border-[#b8860b]/60 bg-white shadow-md">
@@ -99,7 +102,7 @@ const UpdateMember = () => {
                 <button disabled={busy} className={`${BRAND} w-full rounded-md py-2.5 font-bold disabled:opacity-60`}>{busy ? "खोज रहे हैं…" : "मेरा कार्ड नंबर बताएँ"}</button>
               </form>
             )}
-            <Msg />
+            <Msg msg={msg} />
           </div>
         ) : (
           <form onSubmit={save} className="space-y-4 p-6">
@@ -117,7 +120,7 @@ const UpdateMember = () => {
                 className="w-full text-sm file:mr-3 file:rounded file:border-0 file:bg-[#6b0f1a] file:px-4 file:py-2 file:font-bold file:text-amber-300" />
             </div>
             <button disabled={busy} className={`${BRAND} w-full rounded-md py-3 font-bold disabled:opacity-60`}>{busy ? "सहेजा जा रहा है…" : "बदलाव सहेजें"}</button>
-            <Msg />
+            <Msg msg={msg} />
           </form>
         )}
         <p className="border-t border-stone-200 py-3 text-center text-sm"><Link to="/members" className="text-[#6b0f1a] underline">← सदस्य सूची पर लौटें</Link></p>
