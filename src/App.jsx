@@ -9,7 +9,7 @@ import UpdateMember from "./pages/UpdateMember";
 import Admin from "./pages/Admin";
 import MemberDetail from "./pages/MemberDetail";
 import MyCard from "./pages/MyCard";
-// import OwnerPrint from "./components/OwnerPrint";
+import OwnerPrint from "./components/OwnerPrint.jsx";
 
 function App() {
   return (
