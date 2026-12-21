@@ -12,7 +12,7 @@ const rules = [
 
 const Head = () => (
   <div className={`${BAR} px-2 py-1 text-center`}>
-    {/* <p className="text-[6pt] leading-tight text-amber-100">॥ श्री श्री 1008 ॥</p> */}
+   
     <h3 className="font-display text-[10pt] font-bold leading-tight">श्री साधु संत समाज कल्याण न्यास</h3>
     <p className="text-[6pt] leading-tight">सम्पूर्ण भारत</p>
   </div>

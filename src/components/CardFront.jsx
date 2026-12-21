@@ -5,7 +5,7 @@ const CardFront = ({ data }) => {
     <div className="w-[600px] h-[400px] bg-cream relative border-4 border-maroon rounded-lg overflow-hidden shadow-2xl p-4 font-hindi flex flex-col justify-between">
       {/* Background Pattern/Header */}
       <div className="absolute top-0 left-0 w-full h-32 bg-maroon rounded-b-[50%] shadow-md flex flex-col items-center justify-center text-gold">
-        <h1 className="text-3xl font-bold">।। श्री श्री 1008 ।।</h1>
+       
         <h2 className="text-2xl font-bold mt-1">श्री साधु संत समाज कल्याण न्यास</h2>
         <p className="text-sm bg-gold text-maroon px-4 py-1 rounded-full mt-2 font-bold">सम्पूर्ण भारत</p>
       </div>
