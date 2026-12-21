@@ -29,7 +29,7 @@ const Field = ({ htmlFor, label, ...p }) => (
 
 const CardHead = () => (
   <div className={`${BRAND} px-4 py-3 text-center`}>
-    <p className="text-xs text-amber-100/80">॥ श्री श्री 1008 ॥</p>
+    {/* <p className="text-xs text-amber-100/80">॥ श्री श्री 1008 ॥</p> */}
     <h2 className="font-display text-xl font-bold leading-tight">श्री साधु संत समाज कल्याण न्यास</h2>
     <p className="mt-1 inline-block rounded-full border border-amber-300 px-3 text-xs">सम्पूर्ण भारत</p>
   </div>
