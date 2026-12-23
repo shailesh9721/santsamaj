@@ -37,11 +37,11 @@ const Navbar = () => {
       <nav className="bg-gradient-to-r from-[#2a050b] via-[#6b0f1a] to-[#2a050b] text-amber-300">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2">
           {/* लोगो / नाम */}
-          <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
+          <Link to="/" className="flex items-center gap-3 rounded-full" onClick={() => setOpen(false)}>
             <img
               src={santsamaj}
               alt="श्री साधु संत समाज कल्याण न्यास का लोगो"
-              className="h-12 w-auto shrink-0 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] md:h-14"
+              className="h-12 w-auto shrink-0 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] md:h-14 rounded-full"
             />
             <span className="block font-display text-lg font-bold leading-tight md:text-xl">श्री साधु संत समाज कल्याण न्यास</span>
           </Link>

@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
+import cardFront from "../assets/card-front.png";
+import cardBack from "../assets/card-back.png";
 
-const BAR = "bg-gradient-to-r from-[#2a050b] via-[#6b0f1a] to-[#2a050b] text-amber-300";
 const fmt = (d) => (d ? new Date(d).toLocaleDateString("hi-IN") : "");
 const rules = [
   "यह पहचान पत्र केवल न्यास के अधिकृत सदस्य की पहचान हेतु जारी किया गया है।",
@@ -10,57 +11,79 @@ const rules = [
   "नियमों के उल्लंघन पर उचित जाँच के बाद पहचान पत्र निरस्त किया जा सकता है।",
 ];
 
-const Head = () => (
-  <div className={`${BAR} px-2 py-1 text-center`}>
-   
-    <h3 className="font-display text-[10pt] font-bold leading-tight">श्री साधु संत समाज कल्याण न्यास</h3>
-    <p className="text-[6pt] leading-tight">सम्पूर्ण भारत</p>
+// image के pixel (1536 x 1024) को % में बदलता है
+const px = (x, y, w, h) => ({
+  position: "absolute",
+  left: `${(x / 1536) * 100}%`,
+  top: `${(y / 1024) * 100}%`,
+  width: `${(w / 1536) * 100}%`,
+  height: `${(h / 1024) * 100}%`,
+});
+
+// एक लाइन वाली value; लंबा text हो तो font छोटा
+const Value = ({ v, lineY, w, max }) => (
+  <div
+    className="overflow-hidden whitespace-nowrap font-bold"
+    style={{
+      ...px(748, lineY - 50, w, 52),
+      fontSize: String(v || "").length > max ? "6.5pt" : "8pt",
+      lineHeight: "3.55mm",
+    }}
+  >
+    {v}
   </div>
 );
 
-const Row = ({ k, v }) => (
-  <div className="flex gap-1 border-b border-[#b8860b]/50 py-[0.6mm] text-[7.5pt] leading-tight">
-    <span className="w-[17mm] shrink-0 font-bold text-[#6b0f1a]">{k}</span>
-    <span className="min-w-0 flex-1 break-words">: {v || "—"}</span>
-  </div>
-);
+const box = "relative h-[70mm] w-[105mm] overflow-hidden bg-[#fffaf0] text-[#2b1a12]";
+const boxStyle = {
+  breakInside: "avoid",
+  WebkitPrintColorAdjust: "exact",
+  printColorAdjust: "exact",
+};
+const Bg = ({ src }) => <img src={src} alt="" className="absolute inset-0 h-full w-full" />;
 
 // कार्ड का असली आकार: 105mm x 70mm (आगे और पीछे)
 export default function CardPair({ m }) {
-  const box = "flex h-[70mm] w-[105mm] flex-col overflow-hidden border border-dashed border-stone-500 bg-[#fffaf0] text-[#2b1a12]";
   return (
     <div className="flex flex-col items-center gap-[8mm]">
       {/* आगे */}
-      <div className={box} style={{ breakInside: "avoid" }}>
-        <Head />
-        <div className="flex flex-1 gap-2 p-2">
-          {m.photo
-            ? <img src={m.photo} alt={m.name} crossOrigin="anonymous" className="h-[30mm] w-[24mm] shrink-0 border border-[#b8860b] object-cover" />
-            : <div className="h-[30mm] w-[24mm] shrink-0 border border-dashed border-[#b8860b]" />}
-          <div className="min-w-0 flex-1">
-            <Row k="नाम" v={m.name} />
-            <Row k="गुरु का नाम" v={m.guruName} />
-            <Row k="पता" v={m.address} />
-            <Row k="मोबाइल" v={m.mobile} />
-            <Row k="सम्प्रदाय" v={m.sampraday} />
-            <Row k="अखाड़ा" v={m.akhada} />
-          </div>
+      <div className={box} style={boxStyle}>
+        <Bg src={cardFront} />
+        {m.photo && (
+          <img src={m.photo} alt={m.name} crossOrigin="anonymous" className="object-cover" style={px(126, 455, 246, 346)} />
+        )}
+        <Value v={m.name} lineY={447} w={662} max={38} />
+        <Value v={m.guruName} lineY={513} w={662} max={38} />
+        {/* पता: दो लाइन */}
+        <div
+          className="overflow-hidden break-words font-bold"
+          style={{
+            ...px(748, 529, 662, 112),
+            fontSize: String(m.address || "").length > 70 ? "6.5pt" : "8pt",
+            lineHeight: "3.83mm",
+          }}
+        >
+          {m.address}
         </div>
-        <p className={`${BAR} py-[0.8mm] text-center text-[6.5pt]`}>कार्ड नं. {m.cardNo} • जारी: {fmt(m.issueDate)}</p>
+        <Value v={m.mobile} lineY={692} w={662} max={38} />
+        <Value v={m.sampraday} lineY={755} w={574} max={33} />
+        <Value v={m.akhada} lineY={816} w={437} max={25} />
       </div>
 
       {/* पीछे */}
-      <div className={box} style={{ breakInside: "avoid" }}>
-        <Head />
-        <h4 className="pt-1 text-center font-display text-[9pt] font-bold text-[#6b0f1a]">नियम एवं शर्तें</h4>
-        <ol className="flex-1 list-decimal space-y-[0.5mm] px-6 py-1 text-[6.5pt] leading-snug">
-          {rules.map((r) => <li key={r}>{r}</li>)}
-        </ol>
-        <div className="flex items-end justify-between px-3 pb-1 text-[6.5pt]">
-          <span>जारी तिथि: {fmt(m.issueDate)}</span>
-          <span className="border-t border-[#6b0f1a] px-2 pt-0.5">ट्रस्ट अधिकारी के हस्ताक्षर</span>
+      <div className={box} style={boxStyle}>
+        <Bg src={cardBack} />
+        <div className="flex flex-col" style={px(120, 446, 1296, 372)}>
+          <h4 className="text-center font-display text-[8pt] font-bold leading-tight text-[#6b0f1a]">नियम एवं शर्तें</h4>
+          <ol className="flex-1 list-decimal pl-4 pr-1 text-[5.8pt] font-medium leading-[1.3]">
+            {rules.map((r) => <li key={r}>{r}</li>)}
+          </ol>
+          <div className="flex items-end justify-between gap-2 text-[6pt] font-bold leading-tight">
+            <span>कार्ड नं. {m.cardNo}</span>
+            <span>जारी तिथि: {fmt(m.issueDate)}</span>
+            <span className="border-t border-[#6b0f1a] px-2 pt-0.5">ट्रस्ट अधिकारी के हस्ताक्षर</span>
+          </div>
         </div>
-        <p className={`${BAR} py-[0.8mm] text-center font-display text-[7.5pt]`}>॥ जय श्री राम ॥</p>
       </div>
     </div>
   );
