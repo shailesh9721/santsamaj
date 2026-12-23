@@ -10,6 +10,8 @@ import Admin from "./pages/Admin";
 import MemberDetail from "./pages/MemberDetail";
 import MyCard from "./pages/MyCard";
 import OwnerPrint from "./components/OwnerPrint.jsx";
+import About from "./pages/About";
+import Footer from "./components/Footer";
 
 function App() {
   return (
@@ -26,7 +28,9 @@ function App() {
             <Route path="/admin" element={<Admin />} />
             <Route path="/members/:id" element={<MemberDetail />} />
             <Route path="/my-card" element={<MyCard />} />
+            <Route path="/about" element={<About />} />
           </Routes>
+          <Footer />
         </main>
       </div>
     </Router>
